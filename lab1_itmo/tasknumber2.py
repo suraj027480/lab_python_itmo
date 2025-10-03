@@ -1,40 +1,38 @@
-import matplotlib.pyplot as plt
-import numpy as np
+from PIL import Image, ImageDraw
+
 
 def diamond(center_x, center_y, size):
-    # Create diamond shape as polygon vertices
-    points = np.array([
-        [center_x, center_y + size],
-        [center_x + size, center_y],
-        [center_x, center_y - size],
-        [center_x - size, center_y]
-    ])
-    return points
+    return [
+        (center_x, center_y - size),
+        (center_x + size, center_y),
+        (center_x, center_y + size),
+        (center_x - size, center_y)
+    ]
 
-fig, ax = plt.subplots()
 
-# Parameters
-size = 1.0
-offset = size * 1.5
+def main():
+    width, height = 500, 300
+    image = Image.new("RGB", (width, height), "white")
+    draw = ImageDraw.Draw(image)
 
-# Get points for two diamonds
-diamond1 = diamond(0, 0, size)
-diamond2 = diamond(offset, 0, size)
+    size = 50
+    offset = int(size * 1.5)
 
-# Plot diamonds
-polygon1 = plt.Polygon(diamond1, closed=True, fill=None, edgecolor='black', linewidth=5)
-polygon2 = plt.Polygon(diamond2, closed=True, fill=None, edgecolor='black', linewidth=5)
+    center_x, center_y = 150, 150
 
-ax.add_patch(polygon1)
-ax.add_patch(polygon2)
+    diamond1 = diamond(center_x, center_y, size)
+    diamond2 = diamond(center_x + offset, center_y, size)
 
-# Set limits and aspect
-ax.set_xlim(-2, 3)
-ax.set_ylim(-2, 2)
-ax.set_aspect('equal')
-ax.axis('off')
+    draw.polygon(diamond1, outline="black", width=5)
+    draw.polygon(diamond2, outline="black", width=5)
 
-plt.show()
+    image.show()
+    image.save("diamonds.png")
+
+
+if __name__ == "__main__":
+    main()
+
 
 
 
